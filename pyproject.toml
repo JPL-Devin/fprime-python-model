@@ -29,10 +29,17 @@ dependencies = [
   "pytest"
 ]
 
+[project.scripts]
+fpp-format = "fpp_format.cli:main"
+
 [project.urls]
 Homepage = "https://fprime.jpl.nasa.gov"
 Documentation = "https://nasa.github.io/fprime/"
 Repository = "https://github.com/fprime-community/fprime-python-model"
+
+[tool.setuptools.packages.find]
+include = ["fprime_python_model*", "fpp_format*"]
+exclude = ["tests*"]
 
 ####
 # setuptools_scm dynamically generates version number from git, as well as automatically
