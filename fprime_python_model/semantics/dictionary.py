@@ -1,5 +1,5 @@
 from dataclasses import dataclass, field
-from typing import Dict, Set
+from typing import Dict, List
 from fprime_python_model.fpp_ast import fpp_ast
 from fprime_python_model.semantics.tlm_channel import TlmChannelId
 from fprime_python_model.semantics.symbol import Symbol
@@ -70,8 +70,8 @@ class DictionaryEventEntry:
 # An FPP dictionary
 @dataclass
 class Dictionary:
-    # A set of symbols used in the dictionary
-    used_symbol_set: Set[Symbol] = field(default_factory=set)
+    # The symbols used in the dictionary (a list, as Symbol subclasses are not hashable)
+    used_symbol_set: List[Symbol] = field(default_factory=list)
     # The map from global IDs to command entries
     command_entry_map: Dict[CommandOpcode, DictionaryCommandEntry] = field(
         default_factory=dict
