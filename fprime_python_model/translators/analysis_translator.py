@@ -1665,10 +1665,11 @@ class AnalysisTranslator:
 
     def translate_dictionary(self, d: Dict) -> Dictionary:
         return Dictionary(
-            used_symbol_set={
-                self.translate_symbol("Topology", s["Topology"]["nodeId"])
+            used_symbol_set=[
+                self.translate_symbol(kind, value["nodeId"])
                 for s in d["usedSymbolSet"]
-            },
+                for kind, value in s.items()
+            ],
             command_entry_map=self.translate_command_entry_map(d["commandEntryMap"]),
             tlm_channel_entry_map=self.translate_tlm_channel_entry_map(
                 d["tlmChannelEntryMap"]
